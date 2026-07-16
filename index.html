@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Académico - Ing. José Luis Choquevilca</title>
+    <title>Ingeniería de Sistemas | Apuntes</title>
+    <link rel="icon" type="image/jpeg" href="assets/favicon.jpeg">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
@@ -24,7 +25,6 @@
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
             --glass-bg: rgba(15, 23, 42, 0.45);
-            --sidebar-width: 260px;
         }
 
         * {
@@ -34,11 +34,11 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', 'Helvetica Neue', sans-serif;
             background-color: var(--bg-color);
             background-image: 
-                radial-gradient(at 0% 0%, rgba(229, 0, 0, 0.12) 0px, transparent 40%),
-                radial-gradient(at 100% 100%, rgba(223, 160, 16, 0.08) 0px, transparent 40%);
+                radial-gradient(at 0% 0%, rgba(229, 0, 0, 0.08) 0px, transparent 40%),
+                radial-gradient(at 100% 100%, rgba(223, 160, 16, 0.06) 0px, transparent 40%);
             background-attachment: fixed;
             color: var(--text-main);
             min-height: 100vh;
@@ -51,134 +51,22 @@
             min-height: 100vh;
         }
 
-        /* Sidebar */
-        .sidebar {
-            width: var(--sidebar-width);
-            background-color: var(--sidebar-bg);
-            border-right: 1px solid var(--card-border);
-            padding: 2rem 1.5rem;
+        /* App Layout */
+        .app-layout {
             display: flex;
             flex-direction: column;
-            position: fixed;
-            height: 100vh;
-            left: 0;
-            top: 0;
-            z-index: 100;
-        }
-
-        .sidebar-header {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 2rem;
-            padding-left: 0.5rem;
-        }
-
-        .logo-img {
-            height: 38px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .logo-text {
-            font-size: 1.25rem;
-            font-weight: 700;
-            background: linear-gradient(to right, #ffe699, var(--success));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 0.5px;
-        }
-
-        .nav-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-            overflow-y: auto;
-            flex: 1;
-            padding-right: 0.25rem;
-        }
-
-        /* Scrollbar for sidebar */
-        .nav-menu::-webkit-scrollbar {
-            width: 4px;
-        }
-        .nav-menu::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 2px;
-        }
-
-        .nav-section-title {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            margin-top: 1.2rem;
-            margin-bottom: 0.4rem;
-            padding-left: 0.75rem;
-        }
-
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            width: 100%;
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            padding: 0.65rem 0.85rem;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 500;
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.2s ease;
-        }
-
-        .nav-item i {
-            width: 18px;
-            height: 18px;
-            stroke-width: 2;
-        }
-
-        .nav-item:hover {
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.03);
-        }
-
-        .nav-item.active {
-            color: #fff;
-            background: var(--primary-glow);
-            border-left: 3px solid var(--primary);
-            box-shadow: inset 4px 0 10px rgba(229, 0, 0, 0.05);
-        }
-
-        .sem-number {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.08);
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            transition: all 0.2s ease;
-        }
-
-        .nav-item.active .sem-number {
-            background: var(--primary);
-            color: #fff;
+            min-height: 100vh;
         }
 
         /* Main Content Area */
         .main-content {
             flex: 1;
-            margin-left: var(--sidebar-width);
-            padding: 2.5rem 3.5rem;
+            margin: 0 auto;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 1.5rem 2.5rem 1.5rem;
             min-height: 100vh;
+            box-sizing: border-box;
         }
 
         /* Top Header */
@@ -201,6 +89,16 @@
         .top-header .subtitle {
             font-size: 0.9rem;
             color: var(--text-muted);
+        }
+
+        .stat-card-custom {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .stat-card-custom:hover {
+            transform: translateX(4px);
+            background: rgba(255, 255, 255, 0.03) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
 
         .profile-card {
@@ -265,46 +163,35 @@
             }
         }
 
-        /* Stats Grid */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
+        /* Hub Layout Styles */
+        .hub-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
-        .stat-card {
-            background: var(--glass-bg);
-            border-radius: 16px;
-            padding: 1.5rem;
-            text-align: center;
-            border: 1px solid var(--card-border);
-            backdrop-filter: blur(10px);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(229, 0, 0, 0.4);
-        }
-
-        .stat-num {
+        .hub-title {
             font-size: 2.2rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 0.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 40%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
         }
 
-        .stat-num.pct {
-            color: var(--success);
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
+        .hub-subtitle {
+            font-size: 1.1rem;
             color: var(--text-muted);
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            margin-bottom: 3rem;
+            text-align: center;
+            max-width: 600px;
+            line-height: 1.5;
         }
 
         /* Progress Bar wrapper */
@@ -357,43 +244,56 @@
         }
 
         .roadmap-card {
-            background: var(--glass-bg);
+            background: rgba(12, 17, 29, 0.4);
             border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 1.25rem 1.5rem;
-            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 2.25rem 1.5rem;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
+            text-align: center;
             cursor: pointer;
+            backdrop-filter: blur(10px);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .roadmap-card:hover {
-            transform: translateY(-4px);
             border-color: rgba(229, 0, 0, 0.4);
-            background: rgba(15, 23, 42, 0.75);
-            box-shadow: 0 8px 24px rgba(229, 0, 0, 0.12);
+            background: rgba(12, 17, 29, 0.8);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(229, 0, 0, 0.08);
         }
 
         .roadmap-card-left {
             display: flex;
             flex-direction: column;
-            gap: 0.35rem;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .roadmap-num {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+            letter-spacing: -1px;
         }
 
         .roadmap-sem {
             font-size: 1.05rem;
             font-weight: 600;
-            color: #fff;
+            color: #ffffff;
         }
 
         .roadmap-status {
             font-size: 0.8rem;
-            font-weight: 600;
+            color: var(--success);
             display: flex;
             align-items: center;
             gap: 0.35rem;
+            font-weight: 500;
         }
 
         .roadmap-status.approved {
@@ -409,16 +309,8 @@
             height: 14px;
         }
 
-        .roadmap-card-right svg {
-            width: 20px;
-            height: 20px;
-            color: var(--text-muted);
-            transition: transform 0.2s ease, color 0.2s ease;
-        }
-
-        .roadmap-card:hover .roadmap-card-right svg {
-            transform: translateX(4px);
-            color: #fff;
+        .roadmap-card-right {
+            display: none;
         }
 
         /* Courses View Pane Header */
@@ -629,21 +521,8 @@
 
         /* Responsive Layout adjustments */
         @media (max-width: 900px) {
-            .sidebar {
-                width: 80px;
-                padding: 1.5rem 0.5rem;
-                align-items: center;
-            }
-            .logo-text, .nav-section-title, .nav-item span:not(.sem-number) {
-                display: none;
-            }
             .main-content {
-                margin-left: 80px;
-                padding: 2rem;
-            }
-            .nav-item {
-                justify-content: center;
-                padding: 0.75rem;
+                padding: 1.5rem 1rem;
             }
         }
 
@@ -803,34 +682,73 @@
         .info-val {
             font-size: 0.9rem;
             color: #fff;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         /* Rendered Markdown Styling */
         .apuntes-content {
             font-size: 0.95rem;
             line-height: 1.65;
-            color: var(--text-main);
+            color: #cbd5e1;
+            position: relative;
+            padding-left: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .apuntes-content::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--success));
+            opacity: 0.2;
         }
 
         .apuntes-content h4 {
+            font-family: 'Outfit', sans-serif;
             color: #fff;
             font-size: 1.2rem;
             font-weight: 700;
             margin-top: 2rem;
             margin-bottom: 0.8rem;
-            border-left: 3px solid var(--success);
-            padding-left: 0.75rem;
+            position: relative;
             letter-spacing: -0.3px;
+        }
+        
+        .apuntes-content h4::before {
+            content: '';
+            position: absolute;
+            left: calc(-1.5rem - 4px);
+            top: 7px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 8px var(--primary);
         }
 
         .apuntes-content h5 {
+            font-family: 'Outfit', sans-serif;
             color: var(--success);
             font-size: 1.02rem;
             font-weight: 600;
             margin-top: 1.5rem;
             margin-bottom: 0.6rem;
-            padding-left: 0.25rem;
+            position: relative;
+        }
+        
+        .apuntes-content h5::before {
+            content: '';
+            position: absolute;
+            left: calc(-1.5rem - 1px);
+            top: 8px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 6px var(--success);
         }
 
         .apuntes-content ul {
@@ -843,7 +761,7 @@
             position: relative;
             margin-bottom: 0.65rem;
             padding-left: 1.25rem;
-            color: #d1d5db;
+            color: #94a3b8;
         }
 
         .apuntes-content li::before {
@@ -851,11 +769,10 @@
             position: absolute;
             left: 0;
             top: 0.6rem;
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
             border-radius: 50%;
-            background-color: var(--primary);
-            box-shadow: 0 0 6px var(--primary);
+            background-color: #475569;
         }
 
         .apuntes-content ol {
@@ -867,7 +784,7 @@
         .apuntes-content ol li {
             margin-bottom: 0.65rem;
             padding-left: 0.4rem;
-            color: #d1d5db;
+            color: #cbd5e1;
         }
 
         .apuntes-content ol li::before {
@@ -881,47 +798,84 @@
 
         .apuntes-p {
             margin-bottom: 1rem;
-            color: #d1d5db;
+            color: #cbd5e1;
         }
 
         .notes-hr {
             border: none;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--card-border), transparent);
-            margin: 2rem 0;
+            margin: 2.25rem 0;
         }
 
         .apuntes-content blockquote {
-            background: rgba(229, 0, 0, 0.04);
-            border-left: 4px solid var(--primary);
+            background: rgba(239, 68, 68, 0.03);
+            border-left: 3px solid var(--primary);
             padding: 0.8rem 1.2rem;
             margin: 1.5rem 0;
             border-radius: 0 8px 8px 0;
-            color: #e5e7eb;
+            color: #cbd5e1;
             font-style: italic;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         pre.code-block {
-            background: #05080f;
+            background: #05070e;
             border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 1.2rem;
+            border-radius: var(--border-radius-md);
+            padding: 1.25rem;
             margin: 1.5rem 0;
             overflow-x: auto;
-            box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.7);
+            position: relative;
         }
 
         pre.code-block code {
             font-family: 'Courier New', Courier, monospace;
             font-size: 0.88rem;
             color: #34d399;
-            line-height: 1.5;
+            line-height: 1.55;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #64748b;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-family: inherit;
+        }
+        
+        .copy-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .copy-btn svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .copy-btn.copied {
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.3);
         }
 
         code.inline-code {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 4px;
             padding: 0.15rem 0.4rem;
             font-family: monospace;
@@ -932,79 +886,166 @@
         .files-list, .dirs-list {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.55rem;
         }
 
         .file-link, .dir-link {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
-            background: rgba(255, 255, 255, 0.02);
+            gap: 0.7rem;
+            background: rgba(255, 255, 255, 0.01);
             border: 1px solid var(--card-border);
-            padding: 0.6rem 0.8rem;
-            border-radius: 8px;
+            padding: 0.7rem 0.9rem;
+            border-radius: var(--border-radius-md);
             color: var(--text-main);
             text-decoration: none;
-            font-size: 0.85rem;
-            transition: all 0.2s ease;
+            font-size: 0.88rem;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
         }
 
         .file-link:hover, .dir-link:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(229, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(239, 68, 68, 0.2);
             color: #fff;
             transform: translateX(4px);
         }
 
         .file-link svg, .dir-link svg {
-            width: 16px;
-            height: 16px;
-            color: var(--text-muted);
+            width: 17px;
+            height: 17px;
             flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        
+        .dir-link svg {
+            color: #f59e0b; /* Folder Gold */
+        }
+        .dir-link:hover svg {
+            filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
         }
 
-        .file-link:hover svg, .dir-link:hover svg {
-            color: var(--success);
+        .file-link svg {
+            color: #94a3b8;
+        }
+        .file-link.pdf svg {
+            color: #f43f5e; /* PDF Red */
+        }
+        .file-link.doc svg {
+            color: #3b82f6; /* Docx Blue */
+        }
+        .file-link.xls svg {
+            color: #10b981; /* Excel Green */
+        }
+        .file-link.db svg {
+            color: #06b6d4; /* Database Cyan */
+        }
+        .file-link.video svg {
+            color: #8b5cf6; /* Video Purple */
+        }
+
+        .file-link:hover svg {
+            transform: scale(1.08);
         }
 
         .empty-list-text {
             font-size: 0.85rem;
             color: var(--text-muted);
             font-style: italic;
+            padding-left: 0.25rem;
         }
 
         .btn-modal-open-readme {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
             background: var(--primary-glow);
             color: #fff;
             border: 1px solid var(--primary);
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--border-radius-md);
             text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 500;
+            font-size: 0.9rem;
+            font-weight: 600;
             transition: all 0.2s ease;
         }
 
         .btn-modal-open-readme:hover {
             background: var(--primary);
-            box-shadow: 0 0 15px rgba(229, 0, 0, 0.4);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35);
         }
 
         .btn-modal-open-readme svg {
-            width: 16px;
-            height: 16px;
+            width: 17px;
+            height: 17px;
         }
 
-        @media (max-width: 900px) {
+        /* Filter Container & Chips */
+        .filter-container {
+            display: flex;
+            gap: 0.6rem;
+            margin-top: -0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-chip {
+            background: #000000;
+            border: 1px solid #333333;
+            color: #888888;
+            padding: 0.45rem 1.25rem;
+            border-radius: 0;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            text-transform: uppercase;
+        }
+
+        .filter-chip:hover {
+            color: #ffffff;
+            border-color: #ffffff;
+            background: #111111;
+        }
+
+        .filter-chip.active {
+            background: #ffffff;
+            border-color: #ffffff;
+            color: #000000;
+            box-shadow: none;
+        }
+
+        .filter-chip.active[data-filter="all"] {
+            background: #ffffff;
+            border-color: #ffffff;
+            color: #000000;
+            box-shadow: none;
+        }
+
+        .filter-chip.active[data-filter="pending"] {
+            background: #ffffff;
+            border-color: #ffffff;
+            color: #000000;
+            box-shadow: none;
+        }
+
+        .filter-chip svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        @media (max-width: 950px) {
             .detail-body-layout {
                 grid-template-columns: 1fr;
                 gap: 1.5rem;
             }
             .detail-card {
-                padding: 1.5rem;
+                padding: 1.75rem;
                 margin-bottom: 1.5rem;
             }
         }
@@ -1014,29 +1055,34 @@
             width: 100%;
             overflow-x: auto;
             margin: 1.5rem 0;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--card-border);
         }
+        
         .apuntes-content table {
             width: 100%;
             border-collapse: collapse;
             text-align: left;
             font-size: 0.9rem;
         }
+        
         .apuntes-content th, .apuntes-content td {
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 0.8rem 1.1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
         }
+        
         .apuntes-content th {
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(255, 255, 255, 0.02);
             color: #fff;
-            font-weight: 600;
+            font-weight: 700;
         }
+        
         .apuntes-content tr:last-child td {
             border-bottom: none;
         }
+        
         .apuntes-content tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(255, 255, 255, 0.01);
         }
         
         /* KaTeX custom sizing in modal */
@@ -1049,119 +1095,130 @@
 </head>
 <body>
     <div class="app-layout">
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <img src="unior_logo.png" alt="Logo UNIOR" class="logo-img">
-                <span class="logo-text">UNIOR Portal</span>
+
+
+        <!-- Top Header Bar -->
+        <header class="top-header" style="border-bottom: 1px solid var(--card-border); background: rgba(12, 17, 29, 0.85); backdrop-filter: blur(12px); padding: 0.5rem 0; position: sticky; top: 0; z-index: 1000; margin-bottom: 1.25rem;">
+            <div style="width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem;">
+                <div onclick="switchTab('dashboard')" style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;" title="Volver al Panel General">
+                    <img src="assets/unior_logo.png" alt="Logo UNIOR" style="height: 40px; width: auto; object-fit: contain;">
+                    <div>
+                        <h2 style="font-size: 1.05rem; font-weight: 700; color: #ffffff; letter-spacing: 0.3px; margin: 0; white-space: nowrap;">Ingeniería de Sistemas</h2>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0; white-space: nowrap;">Universidad Privada de Oruro</p>
+                    </div>
+                </div>
+                
+                <div style="flex: 1; display: flex; justify-content: center; align-items: center; max-width: 320px;">
+                    <div style="width: 100%; border: 1px solid var(--card-border); padding: 0.35rem 0.75rem; display: flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.02); border-radius: 6px; font-size: 0.8rem; color: var(--text-muted); cursor: pointer;">
+                        <i data-lucide="search" style="width: 12px; height: 12px;"></i>
+                        <span>Buscar clases...</span>
+                        <span style="margin-left: auto; font-size: 0.65rem; border: 1px solid var(--card-border); padding: 0.05rem 0.25rem; border-radius: 3px; color: #ffffff; font-weight: 600;">⌘K</span>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 1rem; justify-content: flex-end;">
+                    <a href="https://www.unior.edu.bo/carreras/ingenieria-de-sistemas" target="_blank" style="font-size: 0.8rem; color: var(--text-main); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 0.35rem;" class="nav-link-custom">
+                        <i data-lucide="globe" style="width: 12px; height: 12px;"></i> Sitio UNIOR
+                    </a>
+                </div>
             </div>
-            
-            <nav class="nav-menu">
-                <button class="nav-item active" data-tab="dashboard">
-                    <i data-lucide="layout-dashboard"></i>
-                    <span>Panel General</span>
-                </button>
-                
-                <div class="nav-section-title">Semestres</div>
-                
-                <button class="nav-item" data-tab="sem-1">
-                    <span class="sem-number">1</span>
-                    <span>1º Semestre</span>
-                </button>
-                <button class="nav-item" data-tab="sem-2">
-                    <span class="sem-number">2</span>
-                    <span>2º Semestre</span>
-                </button>
-                <button class="nav-item" data-tab="sem-3">
-                    <span class="sem-number">3</span>
-                    <span>3º Semestre</span>
-                </button>
-                <button class="nav-item" data-tab="sem-4">
-                    <span class="sem-number">4</span>
-                    <span>4º Semestre</span>
-                </button>
-                <button class="nav-item" data-tab="sem-5">
-                    <span class="sem-number">5</span>
-                    <span>5º Semestre</span>
-                </button>
-                <button class="nav-item" data-tab="sem-6">
-                    <span class="sem-number">6</span>
-                    <span>6º Semestre</span>
-                </button>
-                <button class="nav-item" data-tab="sem-7">
-                    <span class="sem-number">7</span>
-                    <span>7º Semestre</span>
-                </button>
-                <button class="nav-item" data-tab="sem-8">
-                    <span class="sem-number">8</span>
-                    <span>8º Semestre</span>
-                </button>
-                <button class="nav-item" data-tab="sem-9">
-                    <span class="sem-number">9</span>
-                    <span>Taller de Grado</span>
-                </button>
-            </nav>
-        </aside>
+        </header>
 
         <!-- Main Content Panel -->
         <main class="main-content">
-            <!-- Header Bar -->
-            <header class="top-header">
-                <div style="display: flex; align-items: center; gap: 1rem;">
-                    <img src="unior_logo.png" alt="Logo UNIOR" style="height: 52px; width: auto; object-fit: contain;">
-                    <div>
-                        <h2>Planificación Académica</h2>
-                        <p class="subtitle">Universidad Privada de Oruro (UNIOR)</p>
-                    </div>
-                </div>
-                
-                <div class="profile-card">
-                    <div class="profile-avatar">JC</div>
-                    <div class="profile-info">
-                        <span class="profile-name">Ing. José Luis Choquevilca</span>
-                        <span class="profile-title">Ingeniero de Sistemas</span>
-                    </div>
-                </div>
-            </header>
 
             <!-- Tab Pane: Panel General -->
             <section class="tab-pane active" id="pane-dashboard">
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-num">49</div>
-                        <div class="stat-label">Total Asignaturas</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-num">49</div>
-                        <div class="stat-label">Materias Aprobadas</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-num">0</div>
-                        <div class="stat-label">Materias Pendientes</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-num pct">100.0%</div>
-                        <div class="stat-label">Progreso de Carrera</div>
-                    </div>
-                </div>
+                <div class="hub-container">
+                    <!-- Hero Section -->
+                    <div class="hero-section" style="border: 1px solid var(--card-border); border-radius: 20px; padding: 3rem 2.5rem; margin-bottom: 2.5rem; background: radial-gradient(circle at top left, rgba(229, 0, 0, 0.08), transparent 60%), radial-gradient(circle at bottom right, rgba(223, 160, 16, 0.05), transparent 60%), rgba(12, 17, 29, 0.45); backdrop-filter: blur(16px); position: relative; overflow: hidden; box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);">
+                        <div style="position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; background: var(--primary); filter: blur(100px); opacity: 0.1; pointer-events: none;"></div>
+                        <div style="position: absolute; bottom: -40px; left: -40px; width: 160px; height: 160px; background: var(--warning); filter: blur(80px); opacity: 0.06; pointer-events: none;"></div>
 
-                <!-- Progress Bar -->
-                <div class="progress-section">
-                    <div class="progress-header">
-                        <span>Estado del Avance Académico</span>
-                        <span>100.0% Completado</span>
-                    </div>
-                    <div class="progress-bar-bg">
-                        <div class="progress-bar-fill"></div>
-                    </div>
-                </div>
+                        <!-- Titulo y descripcion centrados -->
+                        <div style="text-align: center; margin-bottom: 2.5rem;">
+                            <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.9rem; background: rgba(229, 0, 0, 0.1); border: 1px solid rgba(229, 0, 0, 0.25); border-radius: 100px; margin-bottom: 1.25rem;">
+                                <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--primary); display: inline-block;"></span>
+                                <span style="font-size: 0.72rem; color: rgba(255,255,255,0.85); text-transform: uppercase; font-weight: 700; letter-spacing: 1.2px;">Plan Curricular 2017</span>
+                            </div>
+                            <h1 style="font-size: 2.8rem; font-weight: 800; letter-spacing: -1px; margin: 0 0 1rem 0; color: #ffffff; line-height: 1.1;">
+                                Planificación <span style="background: linear-gradient(135deg, #ff6b6b 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Académica</span>
+                            </h1>
+                            <p style="font-size: 1.05rem; color: var(--text-muted); margin: 0 auto; line-height: 1.7; max-width: 580px;">
+                                Portal interactivo de avance curricular, apuntes de clases y recursos oficiales de la carrera de Ingeniería de Sistemas — <span style="color: rgba(255,255,255,0.45);">Universidad Privada de Oruro.</span>
+                            </p>
+                        </div>
 
-                <!-- Roadmap -->
-                <h3 class="roadmap-title">Mapa de Avance Curricular</h3>
-                <div class="roadmap-grid">
+                        <!-- Tarjetas de estadisticas en grid horizontal -->
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                            <!-- Stat 1: Totales -->
+                            <div class="stat-card-custom" style="display: flex; align-items: center; gap: 1rem; border: 1px solid var(--card-border); padding: 1.1rem 1.25rem; border-radius: 14px; background: rgba(255, 255, 255, 0.02); cursor: default;">
+                                <div style="width: 44px; height: 44px; border-radius: 11px; background: rgba(255, 255, 255, 0.04); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.4); border: 1px solid var(--card-border); flex-shrink: 0;">
+                                    <i data-lucide="book-open" style="width: 20px; height: 20px;"></i>
+                                </div>
+                                <div>
+                                    <span style="display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 0.2rem;">Materias Totales</span>
+                                    <div style="display: flex; align-items: baseline; gap: 0.35rem;">
+                                        <span style="font-size: 1.6rem; font-weight: 800; color: #ffffff; line-height: 1;">49</span>
+                                        <span style="font-size: 0.75rem; color: var(--text-muted);">asignaturas</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stat 2: Aprobadas -->
+                            <div class="stat-card-custom" style="display: flex; align-items: center; gap: 1rem; border: 1px solid rgba(46, 213, 115, 0.2); padding: 1.1rem 1.25rem; border-radius: 14px; background: rgba(46, 213, 115, 0.03); cursor: default;">
+                                <div style="width: 44px; height: 44px; border-radius: 11px; background: rgba(46, 213, 115, 0.1); display: flex; align-items: center; justify-content: center; color: var(--success); border: 1px solid rgba(46, 213, 115, 0.2); flex-shrink: 0;">
+                                    <i data-lucide="check-circle-2" style="width: 20px; height: 20px;"></i>
+                                </div>
+                                <div>
+                                    <span style="display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 0.2rem;">Aprobadas</span>
+                                    <div style="display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap;">
+                                        <span style="font-size: 1.6rem; font-weight: 800; color: var(--success); line-height: 1;">49</span>
+                                        <span style="font-size: 0.62rem; font-weight: 700; background: rgba(46, 213, 115, 0.15); color: var(--success); padding: 0.1rem 0.45rem; border-radius: 100px; letter-spacing: 0.3px;">100%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stat 3: Pendientes -->
+                            <div class="stat-card-custom" style="display: flex; align-items: center; gap: 1rem; border: 1px solid rgba(223, 160, 16, 0.15); padding: 1.1rem 1.25rem; border-radius: 14px; background: rgba(223, 160, 16, 0.02); cursor: default;">
+                                <div style="width: 44px; height: 44px; border-radius: 11px; background: rgba(223, 160, 16, 0.07); display: flex; align-items: center; justify-content: center; color: var(--warning); border: 1px solid rgba(223, 160, 16, 0.15); flex-shrink: 0;">
+                                    <i data-lucide="clock" style="width: 20px; height: 20px;"></i>
+                                </div>
+                                <div>
+                                    <span style="display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 0.2rem;">Pendientes</span>
+                                    <div style="display: flex; align-items: baseline; gap: 0.45rem; flex-wrap: wrap;">
+                                        <span style="font-size: 1.6rem; font-weight: 800; color: #ffffff; line-height: 1;">0</span>
+                                        <span style="font-size: 0.62rem; font-weight: 700; background: rgba(255,255,255,0.06); color: var(--text-muted); padding: 0.1rem 0.45rem; border-radius: 100px; letter-spacing: 0.3px;">Al día</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                                        <!-- Quick Action Card -->
+                    <div style="border: 1px solid var(--card-border); border-radius: 16px; padding: 2rem; text-align: center; margin-bottom: 3.5rem; background: rgba(12, 17, 29, 0.4); backdrop-filter: blur(10px); max-width: 650px; margin-left: auto; margin-right: auto; display: flex; flex-direction: column; align-items: center; gap: 1.25rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--success); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <i data-lucide="award" style="width: 16px; height: 16px;"></i> Ing. José Luis Choquevilca
+                        </div>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin: 0;">Accede al plan de estudios oficial, material de lectura y guías de laboratorio del plan curricular de Ingeniería de Sistemas.</p>
+                        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                            <a href="https://github.com/ByChokeYT/ingenieria-sistemas-unior-2017" target="_blank" style="border: 1px solid var(--card-border); border-radius: 8px; padding: 0.6rem 1.5rem; background: rgba(255, 255, 255, 0.03); color: #ffffff; font-family: inherit; font-size: 0.85rem; cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-weight: 500; transition: all 0.2s;">
+                                <i data-lucide="github" style="width: 16px; height: 16px;"></i> Ver Repositorio
+                            </a>
+                            <a href="#pane-courses" onclick="switchTab('courses'); filterCourses('all');" style="border: 1px solid var(--primary); border-radius: 8px; padding: 0.6rem 1.5rem; background: var(--primary); color: #ffffff; font-family: inherit; font-size: 0.85rem; cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-weight: 500; transition: all 0.2s;" class="btn-primary-custom">
+                                <i data-lucide="book-open" style="width: 16px; height: 16px;"></i> Explorar Asignaturas
+                            </a>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 1.25rem; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 2rem; text-align: center; color: #ffffff; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                        <i data-lucide="map" style="width: 20px; height: 20px; color: var(--primary);"></i> Mapa de Avance Curricular
+                    </h3>
+                    <div class="roadmap-grid">
                     
         <div class="roadmap-card" data-target-sem="1">
             <div class="roadmap-card-left">
+                <span class="roadmap-num">01</span>
                 <span class="roadmap-sem">1º Semestre</span>
                 <span class="roadmap-status approved">
                     <i data-lucide="check-circle-2"></i> 6/6 Aprobadas
@@ -1175,6 +1232,7 @@
 
         <div class="roadmap-card" data-target-sem="2">
             <div class="roadmap-card-left">
+                <span class="roadmap-num">02</span>
                 <span class="roadmap-sem">2º Semestre</span>
                 <span class="roadmap-status approved">
                     <i data-lucide="check-circle-2"></i> 6/6 Aprobadas
@@ -1188,6 +1246,7 @@
 
         <div class="roadmap-card" data-target-sem="3">
             <div class="roadmap-card-left">
+                <span class="roadmap-num">03</span>
                 <span class="roadmap-sem">3º Semestre</span>
                 <span class="roadmap-status approved">
                     <i data-lucide="check-circle-2"></i> 6/6 Aprobadas
@@ -1201,6 +1260,7 @@
 
         <div class="roadmap-card" data-target-sem="4">
             <div class="roadmap-card-left">
+                <span class="roadmap-num">04</span>
                 <span class="roadmap-sem">4º Semestre</span>
                 <span class="roadmap-status approved">
                     <i data-lucide="check-circle-2"></i> 6/6 Aprobadas
@@ -1214,6 +1274,7 @@
 
         <div class="roadmap-card" data-target-sem="5">
             <div class="roadmap-card-left">
+                <span class="roadmap-num">05</span>
                 <span class="roadmap-sem">5º Semestre</span>
                 <span class="roadmap-status approved">
                     <i data-lucide="check-circle-2"></i> 6/6 Aprobadas
@@ -1227,6 +1288,7 @@
 
         <div class="roadmap-card" data-target-sem="6">
             <div class="roadmap-card-left">
+                <span class="roadmap-num">06</span>
                 <span class="roadmap-sem">6º Semestre</span>
                 <span class="roadmap-status approved">
                     <i data-lucide="check-circle-2"></i> 6/6 Aprobadas
@@ -1240,6 +1302,7 @@
 
         <div class="roadmap-card" data-target-sem="7">
             <div class="roadmap-card-left">
+                <span class="roadmap-num">07</span>
                 <span class="roadmap-sem">7º Semestre</span>
                 <span class="roadmap-status approved">
                     <i data-lucide="check-circle-2"></i> 6/6 Aprobadas
@@ -1253,6 +1316,7 @@
 
         <div class="roadmap-card" data-target-sem="8">
             <div class="roadmap-card-left">
+                <span class="roadmap-num">08</span>
                 <span class="roadmap-sem">8º Semestre</span>
                 <span class="roadmap-status approved">
                     <i data-lucide="check-circle-2"></i> 6/6 Aprobadas
@@ -1266,6 +1330,7 @@
 
         <div class="roadmap-card" data-target-sem="9">
             <div class="roadmap-card-left">
+                <span class="roadmap-num">09</span>
                 <span class="roadmap-sem">Taller de Grado</span>
                 <span class="roadmap-status approved">
                     <i data-lucide="check-circle-2"></i> 1/1 Aprobadas
@@ -1277,16 +1342,34 @@
         </div>
         
                 </div>
-            </section>
+            </div>
+        </section>
 
             <!-- Tab Pane: Course Grid Filtered by Semester -->
             <section class="tab-pane" id="pane-courses">
-                <div class="section-header">
-                    <h3 id="currentSemesterTitle" style="font-size: 1.5rem; font-weight: 700; color: #fff;">1º Semestre</h3>
+                <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+                    <div style="display: flex; align-items: center; gap: 1.25rem;">
+                        <button class="btn-back" onclick="switchTab('dashboard')" style="margin-bottom: 0;">
+                            <i data-lucide="arrow-left"></i> Volver al Panel
+                        </button>
+                        <h3 id="currentSemesterTitle" style="font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 0;">1º Semestre</h3>
+                    </div>
                     <div class="search-box">
                         <i data-lucide="search"></i>
                         <input type="text" id="searchInput" class="search-input" placeholder="Buscar materia por nombre o sigla...">
                     </div>
+                </div>
+                
+                <div class="filter-container">
+                    <button class="filter-chip active" data-filter="all">
+                        <i data-lucide="layers"></i> Todas
+                    </button>
+                    <button class="filter-chip" data-filter="approved">
+                        <i data-lucide="check-circle-2"></i> Aprobadas
+                    </button>
+                    <button class="filter-chip" data-filter="pending">
+                        <i data-lucide="clock"></i> Pendientes
+                    </button>
                 </div>
                 
                 <div class="courses-grid" id="coursesGrid">
@@ -2077,8 +2160,19 @@
                 </div>
             </section>
 
-            <footer>
-                Portal de control académico interactivo autogenerado para el Ing. José Luis Choquevilca - UNIOR
+            <!-- Footer -->
+            <footer style="text-align: center; margin-top: 5rem; padding: 2.5rem 0; border-top: 1px solid var(--card-border); font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.75rem; justify-content: center; align-items: center; background: rgba(12, 17, 29, 0.2);">
+                <div>Ingeniería de Sistemas | Universidad Privada de Oruro (UNIOR) - Plan Curricular 2017</div>
+                <div style="font-size: 0.8rem;">Desarrollado y estructurado por el <strong>Ing. José Luis Choquevilca</strong></div>
+                <div style="display: flex; gap: 1.5rem; margin-top: 0.5rem;">
+                    <a href="https://www.unior.edu.bo/carreras/ingenieria-de-sistemas" target="_blank" style="color: var(--success); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 0.35rem;">
+                        <i data-lucide="globe" style="width: 14px; height: 14px;"></i> Sitio Oficial UNIOR
+                    </a>
+                    <span style="color: var(--card-border);">|</span>
+                    <a href="https://github.com/ByChokeYT/ingenieria-sistemas-unior-2017" target="_blank" style="color: #ffffff; text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 0.35rem;">
+                        <i data-lucide="github" style="width: 14px; height: 14px;"></i> Repositorio GitHub
+                    </a>
+                </div>
             </footer>
         </main>
     </div>
@@ -2182,6 +2276,7 @@
 
         let currentSemester = '1';
         let searchQuery = '';
+        let activeFilter = 'all';
 
         const cleanString = (str) => str.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -2205,6 +2300,19 @@
                 // Extract semester number
                 const semNum = targetTab.split('-')[1];
                 currentSemester = semNum;
+                
+                // Reset search query and filter chips when switching semesters
+                searchQuery = '';
+                if (searchInput) searchInput.value = '';
+                activeFilter = 'all';
+                const filterChips = document.querySelectorAll('.filter-chip');
+                filterChips.forEach(c => {
+                    if (c.getAttribute('data-filter') === 'all') {
+                        c.classList.add('active');
+                    } else {
+                        c.classList.remove('active');
+                    }
+                });
                 
                 // Update title
                 const titles = {
@@ -2239,6 +2347,25 @@
             });
         });
 
+        // Handle filter chips click
+        const filterChips = document.querySelectorAll('.filter-chip');
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                filterChips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                activeFilter = chip.getAttribute('data-filter');
+                filterCourses();
+            });
+        });
+
+        // Handle search input events
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                filterCourses();
+            });
+        }
+
         function filterCourses() {
             let visibleCount = 0;
             const cleanQuery = cleanString(searchQuery);
@@ -2247,11 +2374,19 @@
                 const semester = card.getAttribute('data-semester');
                 const name = cleanString(card.getAttribute('data-name'));
                 const code = cleanString(card.getAttribute('data-code'));
+                const status = card.getAttribute('data-status'); // 'aprobada' or 'pendiente'
 
                 const matchesSearch = name.includes(cleanQuery) || code.includes(cleanQuery);
                 const matchesSemester = semester === currentSemester;
+                
+                let matchesFilter = true;
+                if (activeFilter === 'approved') {
+                    matchesFilter = (status === 'aprobada');
+                } else if (activeFilter === 'pending') {
+                    matchesFilter = (status === 'pendiente');
+                }
 
-                if (matchesSearch && matchesSemester) {
+                if (matchesSearch && matchesSemester && matchesFilter) {
                     card.style.display = 'flex';
                     visibleCount++;
                 } else {
@@ -2264,7 +2399,7 @@
                 if (!existingNoResults) {
                     const noResults = document.createElement('div');
                     noResults.className = 'no-results';
-                    noResults.innerHTML = '🔍 No se encontraron asignaturas en este semestre.';
+                    noResults.innerHTML = '🔍 No se encontraron asignaturas con los filtros seleccionados.';
                     coursesGrid.appendChild(noResults);
                 }
             } else {
@@ -2322,7 +2457,7 @@
                         inCodeBlock = false;
                     } else {
                         let lang = line.replace('```', '').trim() || 'text';
-                        resultLines.push('<pre class="code-block"><code class="language-' + lang + '">');
+                        resultLines.push('<pre class="code-block"><button class="copy-btn" onclick="copyCodeBlock(this)"><i data-lucide="copy"></i> <span>Copiar</span></button><code class="language-' + lang + '">');
                         inCodeBlock = true;
                     }
                     continue;
@@ -2493,6 +2628,32 @@
             
             return resultLines.join('\n');
         }
+
+        window.copyCodeBlock = function(btn) {
+            const pre = btn.closest('pre');
+            const code = pre.querySelector('code');
+            if (!code) return;
+            
+            const codeText = code.textContent;
+            
+            navigator.clipboard.writeText(codeText).then(() => {
+                btn.classList.add('copied');
+                btn.innerHTML = `<i data-lucide="check"></i> <span>Copiado</span>`;
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+                
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = `<i data-lucide="copy"></i> <span>Copiar</span>`;
+                    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                        window.lucide.createIcons();
+                    }
+                }, 2000);
+            }).catch(err => {
+                console.error('Error al copiar el código:', err);
+            });
+        };
 
         function openNotesModal(courseCode) {
             const course = COURSES_DATA.find(c => c.code.toUpperCase() === courseCode);

@@ -1,5 +1,9 @@
 # 🎓 Portal de Estudios - Ingeniería de Sistemas
+![Portada](assets/portad.jpg)
+
 ## 🏫 Universidad Privada de Oruro (UNIOR)
+🌐 **Sitio Oficial de la Carrera:** [Ingeniería de Sistemas - UNIOR](https://www.unior.edu.bo/carreras/ingenieria-de-sistemas)
+
 ### 👤 Ingeniero de Sistemas: Ing. José Luis Choquevilca
 
 ---
