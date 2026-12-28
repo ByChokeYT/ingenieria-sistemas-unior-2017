@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<title>Documento sin título</title>
+<title>Documento sin tï¿½tulo</title>
 </head>
 
 <body>
@@ -12,21 +12,21 @@ $a2=$_POST["a2"];
 $a3=$_POST["a3"]; 
 $suma=$a1+$a2+$a3; 
 echo "suma".$suma;
-/*Nótese como, en las próximas líneas se incluyen "if" dentro de otros "if" (anidación) */
+/*Nï¿½tese como, en las prï¿½ximas lï¿½neas se incluyen "if" dentro de otros "if" (anidaciï¿½n) */
 if ($suma!=180) { // comienza la llave "1" 
         // El signo != significa "distinto de".
-    echo "<p>Los ángulos ingresados no corresponden a un triángulo</p>"; 
+    echo "<p>Los ï¿½ngulos ingresados no corresponden a un triï¿½ngulo</p>"; 
 } else { //fin 1, comienzo 2 
     if ($a1==$a2 && $a2==$a3) { // comienzo 3.  
         /* "&&" implica que ambas condiciones deben cumplirse para que se ejecuten las acciones por verdadero. */
-        echo "<p>El triángulo es equilátero</p>"; 
+        echo "<p>El triï¿½ngulo es equilï¿½tero</p>"; 
     } else { // fin 3, comienzo 4 
                    if ($a1==$a2 || $a2==$a3 || $a1==$a3) { 
                        // comienzo 5.  
-                       /*Para que se evalúe como falso, todas las condiciones deben ser falsas. Caso contrario, es verdadero. */
-                echo "<p>El triángulo es isósceles</p>"; 
+                       /*Para que se evalï¿½e como falso, todas las condiciones deben ser falsas. Caso contrario, es verdadero. */
+                echo "<p>El triï¿½ngulo es isï¿½sceles</p>"; 
         } else { //fin 5, comienzo 6 
-                echo "<p>El triángulo es escaleno</p>"; 
+                echo "<p>El triï¿½ngulo es escaleno</p>"; 
             } //fin 6 
         } //fin 4 
     } //fin 2 

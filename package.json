@@ -1,0 +1,16 @@
+{
+  "name": "ingenieria-sistemas-unior-2017",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Repositorio de apuntes y recursos académicos de Ingeniería de Sistemas UNIOR (Plan 2017).",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check assets/js/app.js && node --check assets/js/courses_data.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
